@@ -1,0 +1,81 @@
+/*
+ * Dark theme — overrides system tokens.
+ *
+ * Only color tokens change. Spacing, radius, type sizes, motion remain global.
+ * Components do NOT branch on theme — they consume tokens and let the swap propagate.
+ */
+
+:root[data-theme="dark"] {
+  /* Backgrounds */
+  --color-bg-canvas: #0f1115;
+  --color-bg-surface: #161922;
+  --color-bg-surface-hover: #1d2130;
+  --color-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* Foregrounds */
+  --color-fg-default: #e8eaed;
+  --color-fg-muted: #9aa0a6;
+  --color-fg-inverse: #0f1115;
+  --color-fg-on-action: #ffffff;
+
+  /* Borders */
+  --color-border-default: #2a2f3c;
+  --color-border-strong: #3d4456;
+  --color-border-focus: #4d8eff;
+
+  /* Action — Primary */
+  --color-action-primary-default: #4d8eff;
+  --color-action-primary-hover: #6da3ff;
+  --color-action-primary-active: #3d7be0;
+
+  /* Action — Secondary */
+  --color-action-secondary-default: #2a2f3c;
+  --color-action-secondary-hover: #353b4c;
+
+  /* Feedback — Success */
+  --color-feedback-success-bg: rgba(46, 160, 67, 0.12);
+  --color-feedback-success-fg: #46e58a;
+  --color-feedback-success-border: rgba(46, 229, 138, 0.3);
+
+  /* Feedback — Warning */
+  --color-feedback-warning-bg: rgba(230, 161, 27, 0.12);
+  --color-feedback-warning-fg: #f7c14d;
+  --color-feedback-warning-border: rgba(247, 193, 77, 0.3);
+
+  /* Feedback — Danger */
+  --color-feedback-danger-bg: rgba(231, 64, 64, 0.12);
+  --color-feedback-danger-fg: #ff8585;
+  --color-feedback-danger-border: rgba(255, 133, 133, 0.3);
+
+  /* Feedback — Info */
+  --color-feedback-info-bg: rgba(77, 142, 255, 0.12);
+  --color-feedback-info-fg: #8eb5ff;
+  --color-feedback-info-border: rgba(142, 181, 255, 0.3);
+
+  /* Shadows — softer in dark mode (often lighter rather than darker on dark surfaces) */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.6);
+
+  /* Native browser chrome (scrollbars, form controls) */
+  color-scheme: dark;
+}
+
+/* Reduce contrast slightly for users that prefer less */
+@media (prefers-contrast: less) {
+  :root[data-theme="dark"] {
+    --color-fg-default: #d4d7dc;
+    --color-fg-muted: #8a9099;
+  }
+}
+
+/* High contrast users get cranked-up values */
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] {
+    --color-fg-default: #ffffff;
+    --color-fg-muted: #c0c5cf;
+    --color-border-default: #4a5163;
+    --color-border-strong: #6b7387;
+  }
+}

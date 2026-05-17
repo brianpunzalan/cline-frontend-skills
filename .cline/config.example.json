@@ -1,0 +1,15 @@
+{
+  "$schema": "https://cline.bot/schemas/config.json",
+  "_comment": "Example minimal config. Copy to config.json and enable only the hooks you want active.",
+  "hooks": {
+    "user-prompt-submit": [],
+    "pre-tool-use": [],
+    "post-tool-use": [
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/post-tool-use/format-on-save.sh"
+      }
+    ],
+    "stop": []
+  }
+}

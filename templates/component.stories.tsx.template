@@ -1,0 +1,71 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { fn } from '@storybook/test';
+import { __COMPONENT_NAME__ } from '__COMPONENT_PATH__';
+
+const meta = {
+  title: 'Components/__COMPONENT_NAME__',
+  component: __COMPONENT_NAME__,
+  parameters: {
+    layout: 'centered',
+    docs: {
+      description: {
+        component: 'TODO: one-line description of __COMPONENT_NAME__. When to use.',
+      },
+    },
+  },
+  tags: ['autodocs'],
+  argTypes: {
+    variant: {
+      control: 'inline-radio',
+      options: ['primary', 'secondary', 'ghost'],
+      description: 'Visual variant.',
+      table: { defaultValue: { summary: 'primary' }, category: 'Appearance' },
+    },
+    size: {
+      control: 'inline-radio',
+      options: ['sm', 'md', 'lg'],
+      description: 'Size token.',
+      table: { defaultValue: { summary: 'md' }, category: 'Appearance' },
+    },
+    children: {
+      control: 'text',
+      description: 'Content.',
+      table: { category: 'Content' },
+    },
+    className: { table: { disable: true } },
+  },
+  args: {
+    variant: 'primary',
+    size: 'md',
+    children: 'Content',
+  },
+} satisfies Meta<typeof __COMPONENT_NAME__>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+
+export const AllVariants: Story = {
+  parameters: { controls: { exclude: ['variant'] } },
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+      <__COMPONENT_NAME__ {...args} variant="primary">Primary</__COMPONENT_NAME__>
+      <__COMPONENT_NAME__ {...args} variant="secondary">Secondary</__COMPONENT_NAME__>
+      <__COMPONENT_NAME__ {...args} variant="ghost">Ghost</__COMPONENT_NAME__>
+    </div>
+  ),
+};
+
+export const AllSizes: Story = {
+  parameters: { controls: { exclude: ['size'] } },
+  render: (args) => (
+    <div style={{ display: 'flex', gap: 'var(--space-4)', alignItems: 'center' }}>
+      <__COMPONENT_NAME__ {...args} size="sm">Small</__COMPONENT_NAME__>
+      <__COMPONENT_NAME__ {...args} size="md">Medium</__COMPONENT_NAME__>
+      <__COMPONENT_NAME__ {...args} size="lg">Large</__COMPONENT_NAME__>
+    </div>
+  ),
+};
+
+export const Playground: Story = {};

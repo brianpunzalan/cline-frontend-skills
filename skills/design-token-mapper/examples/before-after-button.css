@@ -1,0 +1,80 @@
+/* ─── BEFORE: hard-coded ──────────────────────────────────────────────── */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  background: #0066ff;
+  color: #ffffff;
+  border: 1px solid #0066ff;
+  transition: background 200ms ease-out;
+}
+
+.root:hover {
+  background: #0052cc;
+  border-color: #0052cc;
+}
+
+.root:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.3);
+}
+
+/* ─── AFTER: tokens ───────────────────────────────────────────────────── */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-action-primary-default);
+  color: var(--color-fg-on-action);
+  border: 1px solid var(--color-action-primary-default);
+  transition: background var(--duration-base) var(--easing-standard);
+}
+
+.root:hover {
+  background: var(--color-action-primary-hover);
+  border-color: var(--color-action-primary-hover);
+}
+
+.root:focus {
+  outline: none;
+}
+
+.root:focus-visible {
+  outline: 2px solid var(--color-border-focus);
+  outline-offset: var(--space-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root { transition: none; }
+}
+
+/* Mapping table used to apply this diff:
+ *
+ *   #0066ff                              → var(--color-action-primary-default)
+ *   #0052cc                              → var(--color-action-primary-hover)
+ *   #ffffff (on action background)       → var(--color-fg-on-action)
+ *   8px                                  → var(--space-2)
+ *   16px                                 → var(--space-4)
+ *   6px                                  → var(--radius-md)
+ *   14px (font)                          → var(--font-size-sm)
+ *   500                                  → var(--font-weight-medium)
+ *   200ms                                → var(--duration-base)
+ *   ease-out                             → var(--easing-standard)
+ *   rgba(0,102,255,0.3) (focus shadow)   → outline + var(--color-border-focus)
+ *
+ * Bonus improvements applied during refactor:
+ * - logical CSS (padding-inline)
+ * - :focus-visible instead of :focus for ring suppression
+ * - reduced-motion guard
+ */

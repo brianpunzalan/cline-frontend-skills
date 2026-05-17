@@ -1,0 +1,79 @@
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+// TODO: import from your design system
+// import { Field, Stack, Button, Alert, Heading } from '@yourco/ui';
+
+// ─── Schema (single source of truth) ─────────────────────────────────────
+
+export const __FORM_NAME__Schema = z.object({
+  // TODO: declare fields
+  // email: z.string().min(1, 'Email is required.').email('Enter a valid email.'),
+});
+
+export type __FORM_NAME__Values = z.infer<typeof __FORM_NAME__Schema>;
+
+// ─── Component ───────────────────────────────────────────────────────────
+
+export type __FORM_NAME__Props = {
+  onSuccess: () => void;
+  initialValues?: Partial<__FORM_NAME__Values>;
+};
+
+export function __FORM_NAME__({ onSuccess, initialValues }: __FORM_NAME__Props) {
+  const {
+    register,
+    handleSubmit,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<__FORM_NAME__Values>({
+    resolver: zodResolver(__FORM_NAME__Schema),
+    mode: 'onTouched',
+    defaultValues: initialValues,
+  });
+
+  const onSubmit = handleSubmit(async (values) => {
+    try {
+      // TODO: call API
+      // await api.submit(values);
+      onSuccess();
+    } catch (err) {
+      // TODO: map server errors to fields via setError
+      setError('root.server', {
+        message: err instanceof Error ? err.message : 'Something went wrong.',
+      });
+    }
+  });
+
+  return (
+    <form noValidate onSubmit={onSubmit} aria-labelledby="__FORM_NAME__-title">
+      {/* TODO: replace inline styles with Stack */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
+        <h1 id="__FORM_NAME__-title">__FORM_NAME__</h1>
+
+        {errors.root?.server && (
+          <div role="alert">{errors.root.server.message}</div>
+        )}
+
+        {/* TODO: render fields
+        <Field>
+          <Field.Label htmlFor="email">Email</Field.Label>
+          <Field.Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            aria-invalid={!!errors.email}
+            aria-describedby={errors.email ? 'email-error' : undefined}
+            {...register('email')}
+          />
+          {errors.email && <Field.Error id="email-error">{errors.email.message}</Field.Error>}
+        </Field>
+        */}
+
+        <button type="submit" disabled={isSubmitting}>
+          {isSubmitting ? 'Submitting…' : 'Submit'}
+        </button>
+      </div>
+    </form>
+  );
+}

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://cline.bot/schemas/config.json",
+  "hooks": {
+    "user-prompt-submit": [
+      {
+        "command": "./hooks/user-prompt-submit/inject-design-context.sh"
+      }
+    ],
+    "pre-tool-use": [
+      {
+        "match": { "tool": ["Write"] },
+        "command": "./hooks/pre-tool-use/validate-component-path.sh"
+      },
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/pre-tool-use/check-design-token-violations.sh"
+      },
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/pre-tool-use/enforce-import-rules.sh"
+      }
+    ],
+    "post-tool-use": [
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/post-tool-use/format-on-save.sh"
+      },
+      {
+        "match": { "tool": ["Write"] },
+        "command": "./hooks/post-tool-use/auto-generate-story-stub.sh"
+      },
+      {
+        "match": { "tool": ["Write"] },
+        "command": "./hooks/post-tool-use/auto-generate-test-stub.sh"
+      },
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/post-tool-use/a11y-scan.sh"
+      },
+      {
+        "match": { "tool": ["Write", "Edit"] },
+        "command": "./hooks/post-tool-use/token-lint.sh"
+      }
+    ],
+    "stop": [
+      {
+        "command": "./hooks/stop/final-design-system-check.sh"
+      }
+    ]
+  }
+}

@@ -1,0 +1,128 @@
+import { createContext, useContext, useId, useMemo, useState, useCallback } from 'react';
+import clsx from 'clsx';
+import styles from './__COMPONENT_NAME__.module.css';
+
+// ─── Context ─────────────────────────────────────────────────────────────
+
+type __COMPONENT_NAME__ContextValue = {
+  active: string;
+  setActive: (value: string) => void;
+  idBase: string;
+};
+
+const __COMPONENT_NAME__Context = createContext<__COMPONENT_NAME__ContextValue | null>(null);
+
+function use__COMPONENT_NAME__Context(): __COMPONENT_NAME__ContextValue {
+  const ctx = useContext(__COMPONENT_NAME__Context);
+  if (!ctx) {
+    throw new Error('<__COMPONENT_NAME__.*> must be used within <__COMPONENT_NAME__>');
+  }
+  return ctx;
+}
+
+// ─── Root ────────────────────────────────────────────────────────────────
+
+export type __COMPONENT_NAME__Props = {
+  /** Controlled active value. */
+  value?: string;
+  /** Uncontrolled initial value. */
+  defaultValue?: string;
+  /** Fires when the active value changes. */
+  onValueChange?: (value: string) => void;
+  children: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'>;
+
+function __COMPONENT_NAME__Root({
+  value,
+  defaultValue,
+  onValueChange,
+  className,
+  children,
+  ...rest
+}: __COMPONENT_NAME__Props) {
+  const [internal, setInternal] = useState(defaultValue ?? '');
+  const isControlled = value !== undefined;
+  const active = isControlled ? value : internal;
+  const idBase = useId();
+
+  const setActive = useCallback(
+    (next: string) => {
+      if (!isControlled) setInternal(next);
+      onValueChange?.(next);
+    },
+    [isControlled, onValueChange],
+  );
+
+  const ctxValue = useMemo(
+    () => ({ active, setActive, idBase }),
+    [active, setActive, idBase],
+  );
+
+  return (
+    <__COMPONENT_NAME__Context.Provider value={ctxValue}>
+      <div className={clsx(styles.root, className)} {...rest}>
+        {children}
+      </div>
+    </__COMPONENT_NAME__Context.Provider>
+  );
+}
+
+// ─── Sub-components ──────────────────────────────────────────────────────
+
+type ListProps = React.HTMLAttributes<HTMLDivElement>;
+function List({ className, ...rest }: ListProps) {
+  return <div role="tablist" className={clsx(styles.list, className)} {...rest} />;
+}
+
+type ItemProps = {
+  value: string;
+  children: React.ReactNode;
+} & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'children'>;
+function Item({ value, className, children, ...rest }: ItemProps) {
+  const { active, setActive, idBase } = use__COMPONENT_NAME__Context();
+  const selected = active === value;
+  return (
+    <button
+      type="button"
+      role="tab"
+      id={`${idBase}-tab-${value}`}
+      aria-selected={selected}
+      aria-controls={`${idBase}-panel-${value}`}
+      tabIndex={selected ? 0 : -1}
+      onClick={() => setActive(value)}
+      className={clsx(styles.item, selected && styles['item--selected'], className)}
+      {...rest}
+    >
+      {children}
+    </button>
+  );
+}
+
+type PanelProps = {
+  value: string;
+  children: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>;
+function Panel({ value, className, children, ...rest }: PanelProps) {
+  const { active, idBase } = use__COMPONENT_NAME__Context();
+  if (active !== value) return null;
+  return (
+    <div
+      role="tabpanel"
+      id={`${idBase}-panel-${value}`}
+      aria-labelledby={`${idBase}-tab-${value}`}
+      tabIndex={0}
+      className={clsx(styles.panel, className)}
+      {...rest}
+    >
+      {children}
+    </div>
+  );
+}
+
+// ─── Public surface ──────────────────────────────────────────────────────
+
+export const __COMPONENT_NAME__ = Object.assign(__COMPONENT_NAME__Root, {
+  List,
+  Item,
+  Panel,
+});

@@ -1,0 +1,56 @@
+import { forwardRef } from 'react';
+import clsx from 'clsx';
+import styles from './__COMPONENT_NAME__.module.css';
+
+type PolymorphicRef<E extends React.ElementType> = React.ComponentPropsWithRef<E>['ref'];
+
+type __COMPONENT_NAME__OwnProps<E extends React.ElementType = 'span'> = {
+  as?: E;
+  size?: 'sm' | 'md' | 'lg';
+  /** Logical color role (maps to a token). */
+  color?: 'default' | 'muted' | 'inverse';
+  children?: React.ReactNode;
+};
+
+export type __COMPONENT_NAME__Props<E extends React.ElementType = 'span'> =
+  __COMPONENT_NAME__OwnProps<E> &
+  Omit<React.ComponentPropsWithoutRef<E>, keyof __COMPONENT_NAME__OwnProps>;
+
+/**
+ * __COMPONENT_NAME__ — polymorphic. Choose the underlying element via `as`.
+ *
+ * @example
+ * <__COMPONENT_NAME__ as="h1" size="lg">Title</__COMPONENT_NAME__>
+ * <__COMPONENT_NAME__ as="p" size="md">Body</__COMPONENT_NAME__>
+ */
+function __COMPONENT_NAME__Inner<E extends React.ElementType = 'span'>(
+  {
+    as,
+    size = 'md',
+    color = 'default',
+    className,
+    children,
+    ...rest
+  }: __COMPONENT_NAME__Props<E>,
+  ref: PolymorphicRef<E>,
+) {
+  const Component = (as ?? 'span') as React.ElementType;
+  return (
+    <Component
+      ref={ref}
+      className={clsx(
+        styles.root,
+        styles[`size-${size}`],
+        styles[`color-${color}`],
+        className,
+      )}
+      {...rest}
+    >
+      {children}
+    </Component>
+  );
+}
+
+export const __COMPONENT_NAME__ = forwardRef(__COMPONENT_NAME__Inner) as <E extends React.ElementType = 'span'>(
+  props: __COMPONENT_NAME__Props<E> & { ref?: PolymorphicRef<E> },
+) => React.ReactElement | null;

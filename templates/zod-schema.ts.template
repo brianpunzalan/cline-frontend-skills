@@ -1,0 +1,16 @@
+import { z } from 'zod';
+
+/**
+ * Zod schema for __FORM_NAME__. Source of truth for the form's shape and validation.
+ * TypeScript types are inferred — do not duplicate the shape in a separate `type`.
+ */
+export const __FORM_NAME__Schema = z.object({
+  // TODO: declare fields with clear user-voice messages
+  // email: z.string()
+  //   .min(1, 'Email is required.')
+  //   .email('Enter a valid email.'),
+  // password: z.string()
+  //   .min(8, 'Use 8 or more characters.'),
+});
+
+export type __FORM_NAME__Values = z.infer<typeof __FORM_NAME__Schema>;

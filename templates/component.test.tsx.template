@@ -1,0 +1,53 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { axe } from 'vitest-axe';
+import { describe, expect, it, vi } from 'vitest';
+import { __COMPONENT_NAME__ } from '__COMPONENT_PATH__';
+
+describe('__COMPONENT_NAME__', () => {
+  describe('rendering', () => {
+    it('renders its children', () => {
+      render(<__COMPONENT_NAME__>Hello</__COMPONENT_NAME__>);
+      expect(screen.getByText('Hello')).toBeInTheDocument();
+    });
+
+    it('forwards className to the root', () => {
+      render(<__COMPONENT_NAME__ className="extra">Hello</__COMPONENT_NAME__>);
+      expect(screen.getByText('Hello').parentElement ?? screen.getByText('Hello')).toHaveClass('extra');
+    });
+
+    it('forwards refs', () => {
+      const ref = { current: null as HTMLDivElement | null };
+      render(<__COMPONENT_NAME__ ref={ref}>Hello</__COMPONENT_NAME__>);
+      expect(ref.current).toBeInstanceOf(HTMLElement);
+    });
+  });
+
+  describe('variants', () => {
+    it.each(['primary', 'secondary', 'ghost'] as const)('renders with the %s variant', (variant) => {
+      const { container } = render(<__COMPONENT_NAME__ variant={variant}>Hello</__COMPONENT_NAME__>);
+      // TODO: assert the variant class is present
+      expect(container.firstChild).toBeTruthy();
+    });
+  });
+
+  describe('sizes', () => {
+    it.each(['sm', 'md', 'lg'] as const)('renders with the %s size', (size) => {
+      const { container } = render(<__COMPONENT_NAME__ size={size}>Hello</__COMPONENT_NAME__>);
+      expect(container.firstChild).toBeTruthy();
+    });
+  });
+
+  // TODO: add interaction tests if the component has interactions
+  // describe('interactions', () => { ... });
+
+  // TODO: add state tests if the component has states (disabled, loading, etc.)
+  // describe('states', () => { ... });
+
+  describe('accessibility', () => {
+    it('passes axe audit with default props', async () => {
+      const { container } = render(<__COMPONENT_NAME__>Hello</__COMPONENT_NAME__>);
+      expect(await axe(container)).toHaveNoViolations();
+    });
+  });
+});

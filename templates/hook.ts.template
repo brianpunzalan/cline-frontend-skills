@@ -1,0 +1,20 @@
+import { useState, useEffect, useCallback } from 'react';
+
+export type Use__HOOK_NAME__Options = {
+  // TODO: declare options
+};
+
+export type Use__HOOK_NAME__Result = {
+  // TODO: declare return shape
+};
+
+/**
+ * use__HOOK_NAME__ — TODO: describe what this hook does.
+ *
+ * @example
+ * const { } = use__HOOK_NAME__({});
+ */
+export function use__HOOK_NAME__(options: Use__HOOK_NAME__Options = {}): Use__HOOK_NAME__Result {
+  // TODO: implement
+  return {};
+}

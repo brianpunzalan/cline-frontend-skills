@@ -1,0 +1,40 @@
+import { forwardRef } from 'react';
+import clsx from 'clsx';
+import styles from './__COMPONENT_NAME__.module.css';
+
+export type __COMPONENT_NAME__Props = {
+  /** Visual variant. */
+  variant?: 'primary' | 'secondary' | 'ghost';
+  /** Size token. */
+  size?: 'sm' | 'md' | 'lg';
+  /** Content. */
+  children: React.ReactNode;
+} & Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>;
+
+/**
+ * __COMPONENT_NAME__ — TODO: one-line description.
+ *
+ * @example
+ * <__COMPONENT_NAME__ variant="primary">Content</__COMPONENT_NAME__>
+ */
+export const __COMPONENT_NAME__ = forwardRef<HTMLDivElement, __COMPONENT_NAME__Props>(
+  function __COMPONENT_NAME__(
+    { variant = 'primary', size = 'md', className, children, ...rest },
+    ref,
+  ) {
+    return (
+      <div
+        ref={ref}
+        className={clsx(
+          styles.root,
+          styles[`root--${variant}`],
+          styles[`root--${size}`],
+          className,
+        )}
+        {...rest}
+      >
+        {children}
+      </div>
+    );
+  },
+);
